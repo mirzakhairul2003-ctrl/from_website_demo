@@ -1,0 +1,180 @@
+/* =========================================================
+   Workshop Claude Code — Tampilan halaman e-tiket (tiket.html)
+   Memakai warna & tombol dari style.css.
+
+   Daftar isi:
+     1. Halaman & status
+     2. Kartu e-tiket
+     3. Garis sobekan
+     4. Data pendaftar & QR code
+     5. Tombol di bawah tiket
+     6. HP kecil
+     7. Saat dicetak
+   ========================================================= */
+
+
+/* ---------- 1. Halaman & status ---------- */
+/* Latar polos: harus sama dengan warna lekukan garis sobekan (bagian 3) */
+.halaman-tiket {
+  min-height: 100vh;
+  background: var(--bg);
+}
+.tiket-wrap {
+  max-width: 460px;          /* pas satu layar HP, enak di-screenshot */
+  margin: 0 auto;
+  padding: 32px 16px 40px;
+}
+.tiket-status {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+}
+.tiket-status.gagal { color: var(--error); }
+
+
+/* ---------- 2. Kartu e-tiket ---------- */
+.etiket {
+  --lekuk: 14px;             /* ukuran lekukan di kiri-kanan garis sobekan */
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(31, 30, 29, 0.12);
+  overflow: hidden;
+}
+
+.etiket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 22px;
+}
+.etiket-brand { font-weight: 700; }
+.etiket-brand span { color: var(--dark); }
+.etiket-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+.etiket-acara { padding: 20px 22px 18px; }
+.etiket-acara h1 { font-size: 1.5rem; margin-bottom: 8px; }
+.etiket-acara p { color: var(--muted); font-size: 0.92rem; }
+
+
+/* ---------- 3. Garis sobekan (dengan lekukan setengah lingkaran) ---------- */
+.etiket-sobekan {
+  position: relative;
+  height: 0;
+  margin: 0 var(--lekuk);
+  border-top: 2px dashed var(--border);
+}
+.etiket-sobekan::before,
+.etiket-sobekan::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--lekuk) * -1 - 1px);
+  width: calc(var(--lekuk) * 2);
+  height: calc(var(--lekuk) * 2);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.etiket-sobekan::before { left: calc(var(--lekuk) * -2); }
+.etiket-sobekan::after { right: calc(var(--lekuk) * -2); }
+
+
+/* ---------- 4. Data pendaftar & QR code ---------- */
+.etiket-isi {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 22px;
+}
+
+.etiket-data { display: grid; gap: 12px; }
+.etiket-data dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.etiket-data dd {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  overflow-wrap: anywhere;   /* nama panjang tetap rapi */
+}
+.etiket-kode {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 1.25rem !important;
+  letter-spacing: 1.5px;
+  color: var(--primary-dark) !important;
+}
+.etiket-data-kecil { display: flex; gap: 24px; }
+.etiket-data-kecil dd { font-size: 0.95rem; }
+.etiket-lunas { color: var(--success) !important; }
+
+.etiket-qr { text-align: center; }
+.etiket-qr img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.etiket-qr figcaption {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  max-width: 150px;
+}
+/* Jika gambar QR gagal dimuat */
+.etiket-qr.gagal img { display: none; }
+.etiket-qr.gagal figcaption { color: var(--error); }
+
+.etiket-footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 12px 22px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+
+/* ---------- 5. Tombol di bawah tiket ---------- */
+.tiket-aksi { display: grid; gap: 10px; margin-top: 22px; }
+.tiket-aksi .btn { width: 100%; text-align: center; }
+.btn-garis {
+  background: transparent;
+  color: var(--primary-dark);
+  border: 1.5px solid var(--primary);
+}
+.btn-garis:hover { background: var(--primary-soft); }
+.tiket-tips { margin-top: 12px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+
+
+/* ---------- 6. HP kecil: QR pindah ke bawah & dibuat lebih besar ---------- */
+@media (max-width: 400px) {
+  .etiket-isi { grid-template-columns: 1fr; }
+  .etiket-qr { justify-self: center; }
+  .etiket-qr img { width: 190px; height: 190px; }
+  .etiket-qr figcaption { max-width: none; }
+}
+
+
+/* ---------- 7. Saat dicetak: hanya tiketnya, tanpa latar & tombol ---------- */
+@media print {
+  .halaman-tiket { background: #fff; }
+  .tiket-aksi, .tiket-tips { display: none !important; }
+  .etiket { box-shadow: none; border: 1px solid #ccc; }
+  .etiket-sobekan::before, .etiket-sobekan::after { background: #fff; }
+  .etiket, .etiket * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

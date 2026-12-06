@@ -1,0 +1,297 @@
+/* =========================================================
+   Workshop Claude Code — Tampilan halaman
+
+   Daftar isi:
+     1. Pengaturan warna & ukuran (ubah di sini dulu)
+     2. Dasar halaman
+     3. Komponen umum: tombol & kartu
+     4. Navbar
+     5. Hero
+     6. Manfaat
+     7. Form pendaftaran
+     8. Footer
+     9. Responsif (tablet & HP)
+   ========================================================= */
+
+
+/* ---------- 1. Pengaturan warna & ukuran ---------- */
+:root {
+  --primary: #d97757;        /* oranye: warna utama */
+  --primary-dark: #c2603f;   /* oranye gelap: saat disorot */
+  --primary-soft: #f6e3da;   /* oranye pucat: latar badge */
+  --buy: #dc2626;            /* merah: tombol "Beli Tiket" */
+  --buy-dark: #b91c1c;
+
+  --dark: #1f1e1d;           /* judul */
+  --text: #3d3a36;           /* teks biasa */
+  --muted: #7a756e;          /* teks keterangan */
+  --bg: #faf9f5;             /* latar halaman */
+  --card: #ffffff;           /* latar kartu */
+  --border: #e8e4dc;
+
+  --error: #c0392b;
+  --success: #2e7d4f;
+  --success-bg: #e8f5ee;
+  --success-border: #bfe3cd;
+
+  --navbar-bg: rgba(250, 249, 245, 0.9);   /* latar halaman, sedikit tembus pandang */
+  --focus-ring: rgba(217, 119, 87, 0.15);  /* cahaya oranye saat input diklik */
+
+  --radius: 14px;            /* sudut kartu */
+  --radius-sm: 10px;         /* sudut tombol & input */
+  --shadow: 0 10px 30px rgba(31, 30, 29, 0.08);
+}
+
+
+/* ---------- 2. Dasar halaman ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Elemen ber-atribut "hidden" SELALU tersembunyi, walau punya display lain (mis. .btn) */
+[hidden] { display: none !important; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+h1, h2, h3 { color: var(--dark); line-height: 1.2; }
+
+/* Membatasi lebar konten & menaruhnya di tengah */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+/* ---------- 3. Komponen umum ---------- */
+
+/* Tombol dasar (oranye) */
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+.btn:focus-visible { outline: 3px solid var(--dark); outline-offset: 2px; }
+
+/* Variasi tombol */
+.btn-small { padding: 8px 18px; font-size: 0.9rem; }   /* tombol kecil di navbar */
+.btn-block { width: 100%; }                            /* selebar wadahnya */
+.btn-buy { background: var(--buy); }                   /* tombol "Beli Tiket" merah */
+.btn-buy:hover { background: var(--buy-dark); }
+
+/* Kartu putih bergaris tipis, dipakai di info acara, manfaat, dan form */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Teks keterangan abu-abu di dalam kartu (info acara & manfaat) */
+.event-info p,
+.feature p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+
+/* ---------- 4. Navbar (menempel di atas saat di-scroll) ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--navbar-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--dark);
+  text-decoration: none;
+}
+.logo span { color: var(--primary); }
+
+
+/* ---------- 5. Hero ---------- */
+.hero { padding: 80px 0 60px; }
+.hero-content { max-width: 760px; }   /* teks tidak terlalu lebar agar enak dibaca */
+
+.badge {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 18px; }
+.highlight { color: var(--primary); }
+.lead { font-size: 1.1rem; color: var(--muted); margin-bottom: 28px; }
+
+/* Kotak "Hari masuk" & "Lokasi" */
+.event-info { list-style: none; display: grid; gap: 14px; margin-bottom: 32px; }
+.event-info li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 18px;
+}
+.event-info .icon { font-size: 1.4rem; }
+.event-info strong { color: var(--dark); }
+
+
+/* ---------- 6. Manfaat (3 kartu) ---------- */
+.features { padding: 60px 0; }
+.features h2 { text-align: center; font-size: 1.9rem; margin-bottom: 36px; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature {
+  padding: 28px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.feature:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+.feature-icon { font-size: 2rem; display: block; margin-bottom: 12px; }
+.feature h3 { font-size: 1.15rem; margin-bottom: 8px; }
+
+
+/* ---------- 7. Form pendaftaran ---------- */
+.register { padding: 60px 0 90px; }
+.form-card {
+  max-width: 520px;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+  padding: 40px 36px;
+}
+.form-card h2 { font-size: 1.7rem; margin-bottom: 6px; }
+.form-sub { color: var(--muted); margin-bottom: 28px; }
+
+/* Satu kolom isian: label + input + pesan error */
+.field { margin-bottom: 20px; }
+.field label { display: block; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+.field input.invalid { border-color: var(--error); }   /* diberi oleh script.js */
+.error {
+  display: block;
+  min-height: 1.2em;   /* menjaga tinggi tetap, jadi form tidak "loncat" saat error muncul */
+  margin-top: 4px;
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+/* Kotak Total Harga */
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.total strong { font-size: 1.25rem; color: var(--primary-dark); }
+
+/* Pesan hijau setelah pembelian berhasil */
+.success {
+  margin-top: 20px;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+
+/* Kode tiket dibuat menonjol agar mudah dicatat */
+.kode-tiket { margin: 8px 0; }
+.kode-tiket strong {
+  display: inline-block;
+  background: #fff;
+  border: 1px dashed var(--success);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.success .btn { margin-top: 12px; text-align: center; }
+
+/* Pesan merah jika pendaftaran gagal dikirim (mis. server mati) */
+.alert-error {
+  margin-top: 20px;
+  background: #fdecea;
+  color: var(--error);
+  border: 1px solid #f5c2bd;
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+
+/* Tombol saat data sedang dikirim */
+.btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+
+/* ---------- 8. Footer ---------- */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+
+/* ---------- 9. Responsif ---------- */
+
+/* Tablet (lebar layar ≤ 900px): kartu manfaat jadi 2 kolom */
+@media (max-width: 900px) {
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* HP (lebar layar ≤ 600px): semua jadi 1 kolom, tombol selebar layar */
+@media (max-width: 600px) {
+  .hero { padding: 48px 0 32px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .form-card { padding: 28px 20px; }
+  .btn:not(.btn-small) { width: 100%; text-align: center; }
+}

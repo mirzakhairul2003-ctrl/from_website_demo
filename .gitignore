@@ -1,0 +1,7 @@
+node_modules/
+# Data pendaftaran (berisi data pribadi peserta)
+data/
+# Pengaturan lokal Vercel & rahasia
+.vercel/
+.env*
+*.tmp

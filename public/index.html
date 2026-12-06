@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Claude Code</title>
+  <meta name="description" content="Workshop Claude Code: belajar ngoding lebih cepat bersama AI. Daftar dan beli tiket sekarang.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       1. NAVBAR: logo + tombol menuju form pendaftaran
+       ===================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="logo">⌘ Claude<span>Code</span></a>
+      <a href="#daftar" class="btn btn-small">Daftar</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================
+         2. HERO: judul, deskripsi, hari & lokasi acara
+         ===================================================== -->
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="badge">Workshop · Kuota Terbatas</span>
+        <h1>Workshop <span class="highlight">Claude Code</span></h1>
+        <p class="lead">
+          Ubah cara kamu menulis kode. Dalam satu hari penuh, kamu akan belajar
+          memakai Claude Code sebagai partner ngoding: dari membuat proyek baru,
+          memperbaiki bug, sampai merapikan kode, langsung praktik di laptopmu sendiri.
+        </p>
+
+        <ul class="event-info">
+          <li class="card">
+            <span class="icon" aria-hidden="true">📅</span>
+            <div>
+              <strong>Hari masuk</strong>
+              <p>Sabtu, 16 Januari 2027 · 09.00–16.00 WIB</p>
+            </div>
+          </li>
+          <li class="card">
+            <span class="icon" aria-hidden="true">📍</span>
+            <div>
+              <strong>Lokasi</strong>
+              <p>Auditorium Innovation Hub, Jl. Sudirman No. 21, Jakarta</p>
+            </div>
+          </li>
+        </ul>
+
+        <a href="#daftar" class="btn">Amankan Kursimu →</a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. MANFAAT: tiga kartu "Apa yang akan kamu dapatkan"
+         ===================================================== -->
+    <section class="features">
+      <div class="container">
+        <h2>Apa yang akan kamu dapatkan?</h2>
+        <div class="feature-grid">
+          <article class="card feature">
+            <span class="feature-icon" aria-hidden="true">⚡</span>
+            <h3>Ngoding Lebih Cepat</h3>
+            <p>Teknik memberi instruksi yang jelas agar Claude Code menghasilkan kode yang tepat.</p>
+          </article>
+          <article class="card feature">
+            <span class="feature-icon" aria-hidden="true">🛠️</span>
+            <h3>Praktik Langsung</h3>
+            <p>Bangun proyek nyata dari nol bersama mentor, bukan sekadar teori.</p>
+          </article>
+          <article class="card feature">
+            <span class="feature-icon" aria-hidden="true">🎓</span>
+            <h3>Sertifikat &amp; Materi</h3>
+            <p>Dapatkan sertifikat, slide, dan contoh proyek untuk dipelajari ulang di rumah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. FORM PENDAFTARAN
+         Harga & total diisi otomatis oleh js/script.js,
+         jadi harga cukup diubah di file itu saja.
+         ===================================================== -->
+    <section class="register" id="daftar">
+      <div class="container">
+        <div class="card form-card">
+          <h2>Form Pendaftaran</h2>
+          <p class="form-sub">
+            Harga tiket <strong id="hargaSatuan">Rp50.000</strong> / orang.
+            Maksimal <span id="maksTiket">5</span> tiket per pendaftaran.
+          </p>
+
+          <form id="formTiket" novalidate>
+            <!-- Setiap kolom: label, input, dan tempat pesan error -->
+            <div class="field">
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" name="nama" placeholder="contoh: Budi Santoso" autocomplete="name">
+              <small class="error" id="namaError"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="contoh: budi@email.com" autocomplete="email">
+              <small class="error" id="emailError"></small>
+            </div>
+
+            <div class="field">
+              <label for="jumlah">Jumlah Tiket</label>
+              <input type="number" id="jumlah" name="jumlah" min="1" max="5" value="1">
+              <small class="error" id="jumlahError"></small>
+            </div>
+
+            <div class="total">
+              <span>Total Harga</span>
+              <strong id="totalHarga">Rp50.000</strong>
+            </div>
+
+            <button type="submit" class="btn btn-block btn-buy">Beli Tiket</button>
+          </form>
+
+          <!-- Pesan hasil: tersembunyi sampai tombol Beli Tiket ditekan -->
+          <div class="success" id="pesanSukses" role="status" hidden></div>
+          <div class="alert-error" id="pesanGagal" role="alert" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       5. FOOTER
+       ===================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2027 Workshop Claude Code · Pertanyaan? Hubungi panitia di halaman ini.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

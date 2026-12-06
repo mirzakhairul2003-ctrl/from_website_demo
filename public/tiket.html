@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Tiket · Workshop Claude Code</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tiket.css">
+</head>
+<body class="halaman-tiket">
+
+  <main class="tiket-wrap">
+
+    <!-- =====================================================
+         Pesan saat tiket sedang dimuat / tidak ditemukan
+         ===================================================== -->
+    <p class="tiket-status" id="statusTiket" role="status">Memuat e-tiket…</p>
+
+    <!-- =====================================================
+         E-TIKET (diisi oleh js/tiket.js, tersembunyi sampai data siap)
+         ===================================================== -->
+    <article class="etiket" id="eTiket" hidden aria-label="E-tiket Workshop Claude Code">
+
+      <!-- Bagian atas: nama acara -->
+      <header class="etiket-header">
+        <div class="etiket-brand">⌘ Claude<span>Code</span></div>
+        <span class="etiket-label">E-TIKET</span>
+      </header>
+
+      <div class="etiket-acara">
+        <h1>Workshop Claude Code</h1>
+        <p>📅 Sabtu, 16 Januari 2027 · 09.00–16.00 WIB</p>
+        <p>📍 Auditorium Innovation Hub, Jl. Sudirman No. 21, Jakarta</p>
+      </div>
+
+      <!-- Garis sobekan tiket -->
+      <div class="etiket-sobekan" aria-hidden="true"></div>
+
+      <!-- Bagian bawah: data pendaftar + QR code -->
+      <div class="etiket-isi">
+        <dl class="etiket-data">
+          <div>
+            <dt>Nama Pendaftar</dt>
+            <dd id="tiketNama">-</dd>
+          </div>
+          <div>
+            <dt>Jumlah Tiket</dt>
+            <dd id="tiketJumlah">-</dd>
+          </div>
+          <div>
+            <dt>Kode Tiket</dt>
+            <dd class="etiket-kode" id="tiketKode">-</dd>
+          </div>
+          <div class="etiket-data-kecil">
+            <div>
+              <dt>Total</dt>
+              <dd id="tiketTotal">-</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd class="etiket-lunas">✓ Terdaftar</dd>
+            </div>
+          </div>
+        </dl>
+
+        <figure class="etiket-qr">
+          <img id="tiketQr" width="180" height="180" alt="QR code kode tiket">
+          <figcaption id="tiketQrKeterangan">Pindai di meja registrasi</figcaption>
+        </figure>
+      </div>
+
+      <footer class="etiket-footer">
+        Tunjukkan e-tiket ini (layar HP atau cetak) saat registrasi. Berlaku untuk
+        <strong id="tiketJumlahFooter">-</strong>.
+      </footer>
+    </article>
+
+    <!-- Tombol (tidak ikut tercetak) -->
+    <div class="tiket-aksi" id="aksiTiket" hidden>
+      <button type="button" class="btn" id="tombolCetak">🖨️ Cetak / Simpan PDF</button>
+      <a href="index.html" class="btn btn-garis">← Kembali ke halaman utama</a>
+    </div>
+    <p class="tiket-tips" id="tipsTiket" hidden>Tips: kamu juga bisa men-screenshot e-tiket ini.</p>
+
+  </main>
+
+  <script src="js/tiket.js"></script>
+</body>
+</html>

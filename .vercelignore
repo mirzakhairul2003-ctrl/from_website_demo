@@ -1,0 +1,7 @@
+# File yang TIDAK ikut diunggah ke Vercel
+data/
+tests/
+.claude/
+node_modules/
+*.tmp
+.env*
